@@ -5,8 +5,8 @@ cards of 62 mm x 88 mm from notes in a vault and writes them as an A4 PDF,
 as many cards per sheet as fit inside a 1 cm safe margin. Three card
 templates: one skill, one spell, one creature. See `README.md`.
 
-The project is at its start: no story is written yet. The first step is the
-SCAR review (step 0) and the first story (step 1).
+Released up to 0.7.0 (US-001 to US-013); the story index is
+`docs/user-stories/README.md`.
 
 ## Shared rules
 
@@ -21,7 +21,7 @@ What follows is specific to this project and refines the shared rules.
 Shared knowledge about Obsidian plugins (API findings and pitfalls, past
 problems, tooling, and the **preferred UI standard**) lives in
 <https://github.com/JollyOrc/ObsidianKnowledge> (local clone
-`~/Documents/ObsidianKnowledge`). Read the files that touch the work at
+`~/Documents/Gits/ObsidianKnowledge`). Read the files that touch the work at
 step 0; a new or changed screen, dialog, menu or notice follows its
 `ui-standard.md`. A fact about Obsidian learned here goes there; a general
 failure mode goes to a SCAR.
@@ -86,7 +86,7 @@ All must pass. Versioning and release: `docs/process/release.md`.
 
 ## Ecosystem
 
-This plugin is a sibling of the three plugins that serve the author's vault.
+This plugin is one of the four plugins that serve the author's vault.
 The control project `../roa-bestiary` (private) owns the vault conventions;
 see `CLAUDE.local.md` (git-ignored) for the import. Nothing from there goes
 into tracked files, issues or commits (SCAR-035).
