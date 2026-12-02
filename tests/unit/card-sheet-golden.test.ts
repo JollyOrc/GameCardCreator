@@ -2,7 +2,9 @@
 // every card is the SAME TEXT as before the story. The golden file was written by the
 // code of 2026-11-13 before any change of US-009 (SCAR-023: expected values taken
 // from the real output, not from memory). Red until the code ticket is wrong; it must
-// stay green through it.
+// stay green through it. Amended 2026-12-02 (#60): the creature prelude inside the
+// golden text was swapped for the contract answer's (Obsidian2Typst US-046); every
+// other byte is unchanged (the swap alone made the tests pass).
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {describe, expect, it} from 'vitest';

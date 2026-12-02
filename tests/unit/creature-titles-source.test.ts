@@ -3,6 +3,9 @@
 // tests/fixtures/golden/creature-sources.json were written by the 0.5.0 code (src equal to the
 // tag 0.5.0) before this story, and are met byte for byte with the creature options absent,
 // present and off, and off with odd sizes. Red until the code ticket (G2, 2026-11-16).
+// Amended 2026-12-02 (#60): the creature prelude inside the golden sources was
+// swapped for the contract answer's (Obsidian2Typst US-046); every other byte is
+// unchanged (the swap alone made the tests pass).
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {describe, expect, it} from 'vitest';

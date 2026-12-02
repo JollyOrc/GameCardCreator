@@ -148,6 +148,14 @@ Flattened reeds in a ring.
   are `band: 11.5pt, value: 11pt, label: 5.5pt, text: 7pt, attacks: 7.5pt,
   skills: 9pt`; its `files` hold `o2t-icons/1.svg`, `2`, `3` and `5` (0.15.1 numbers by the preset track; 0.15.0 gave 1 to 4). The test
   fixture of this plugin is a copy of that real output (SCAR-023).
+  *Amended 2026-12-02 (plugin review, contract samples; Obsidian2Typst
+  US-046):* the copy is `tests/fixtures/contract/o2t-statblock-answer.json`,
+  a byte-identical copy of Obsidian2Typst's file of the same path, which its
+  own test regenerates; `FEN_HARE_ANSWER` is read from it (icon bytes as
+  `{"base64": …}`), not typed into a test file. The control project compares
+  the two files' sha256. Measured that day: the 0.15.2 copy's `data` and
+  `credit` equal 0.19's, its `prelude` was older (US-044's filled band, read
+  with defaults, so the card is drawn the same).
 - **AC-4 (fit, the statblock scales) — numbers measured.** The statblock's
   sizes scale with the card's text size S (factor S / 7); the text is set at
   S; sizes are tried as in US-002 AC-5. The scaling is done in the Typst

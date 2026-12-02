@@ -7,3 +7,4 @@ docs
 *.md
 dist
 spikes
+tests/fixtures/contract

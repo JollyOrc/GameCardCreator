@@ -753,3 +753,11 @@ first focusable element after `onOpen`; both questions: order Cancel first, Ente
 after moving to the action acts, back to Cancel cancels); red on the code before the fix (4 of 6), green after.
 Amended: `us-008-adapters`, `us-007-reset` (the order; buttons found by name). Mutants: 3 of 3 after one survivor (the
 focus listener of Cancel) got the back-to-Cancel test.
+
+## US-004 AC-3 amended: the contract copy of the statblock answer (2026-12-02; #60)
+
+- `unit/us-004-contract-copy`: `FEN_HARE_ANSWER` equals `tests/fixtures/contract/o2t-statblock-answer.json`,
+  a byte-identical copy of Obsidian2Typst's kept answer (its US-046 AC-2); the fixture reads it.
+- The newer prelude in the other copies: `us-012-answers.json` re-recorded (data equal, prelude
+  newer); the golden sources `no-scheme-sources.json` (1) and `creature-sources.json` (3) had the
+  prelude swapped and nothing else. The PDF tests pass with the newer prelude.
