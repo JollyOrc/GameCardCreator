@@ -87,6 +87,6 @@ All must pass. Versioning and release: `docs/process/release.md`.
 ## Ecosystem
 
 This plugin is one of the four plugins that serve the author's vault.
-The control project `../roa-bestiary` (private) owns the vault conventions;
+A private control project owns the vault conventions;
 see `CLAUDE.local.md` (git-ignored) for the import. Nothing from there goes
 into tracked files, issues or commits (SCAR-035).
