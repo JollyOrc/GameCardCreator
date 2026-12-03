@@ -1,6 +1,8 @@
 // US-008 AC-2, AC-13: the embedded compiler and fonts are gzip + base64 text and
 // are decoded in the compile worker (worker-core.ts), never on the main thread.
 // Adapted from Obsidian2Typst's wasm-codec.ts (same author, MIT licence).
+// Source: Obsidian2Typst `af88af1` (2026-10-27), copied 2026-11-12; kept as a copy, fixes synced
+// by hand (docs/technical/dependencies.md, "Code adapted from Obsidian2Typst").
 
 /**
  * US-008 | AC-2, AC-13: Decodes gzip + base64 text to the original bytes.

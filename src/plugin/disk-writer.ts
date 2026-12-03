@@ -1,6 +1,8 @@
 // US-005 AC-5: writes the output folder on disk (desktop only, Node's file
 // system). Writes only below its root; never deletes. Follows Obsidian2Typst's
 // disk writer (same author, MIT; `src/plugin/disk-writer.ts` there).
+// Source: Obsidian2Typst `af88af1` (2026-10-27), copied 2026-11-11; kept as a copy, fixes synced
+// by hand (docs/technical/dependencies.md, "Code adapted from Obsidian2Typst").
 import {mkdir, stat, writeFile} from 'node:fs/promises';
 import {dirname, isAbsolute, resolve, sep} from 'node:path';
 

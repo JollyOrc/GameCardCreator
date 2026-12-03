@@ -1,4 +1,4 @@
-// Copied on 2026-11-11 from Obsidian2Typst, src/core/pdf/inflate.ts (MIT, same author;
+// Copied on 2026-11-11 from Obsidian2Typst, src/core/pdf/inflate.ts at `2166575` (2026-11-07) (MIT, same author;
 // tested there). Test support only: reads the PDFs that Typst writes.
 // US-034 AC-9: the FlateDecode filter of a PDF stream, as pure code (src/core
 // may not import `node:zlib`, and the word-gap scan of #133 runs synchronously

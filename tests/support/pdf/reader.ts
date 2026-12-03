@@ -1,4 +1,4 @@
-// Copied on 2026-11-11 from Obsidian2Typst, src/core/pdf/reader.ts (MIT, same author;
+// Copied on 2026-11-11 from Obsidian2Typst, src/core/pdf/reader.ts at `8042777` (2026-11-09) (MIT, same author;
 // tested there). Test support only: reads the PDFs that Typst writes.
 // US-034 AC-9: the PDF content-stream reader, as pure code on the PDF bytes
 // (no Obsidian, Node or I/O imports). Moved from `tests/support/pdf.ts`, which

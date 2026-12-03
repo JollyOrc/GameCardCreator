@@ -2,6 +2,8 @@
 // in main.js (a Blob URL; the plugin folder holds no worker file). Adapted from
 // Obsidian2Typst's start-worker.ts (same author, MIT licence). Checked only by
 // the spike (M02): Node has no Blob-URL worker like Electron's.
+// Source: Obsidian2Typst `af88af1` (2026-10-27), copied 2026-11-12; kept as a copy, fixes synced
+// by hand (docs/technical/dependencies.md, "Code adapted from Obsidian2Typst").
 import workerSource from 'embedded:worker-source';
 import type {WorkerLike} from './index';
 

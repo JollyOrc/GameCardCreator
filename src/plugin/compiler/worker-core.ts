@@ -3,6 +3,8 @@
 // entry only connects it to `self`. Adapted from Obsidian2Typst's
 // worker-core.ts (same author, MIT licence), cut down: no renderer, no font
 // info, no scan.
+// Source: Obsidian2Typst `af88af1` (2026-10-27), copied 2026-11-12; kept as a copy, fixes synced
+// by hand (docs/technical/dependencies.md, "Code adapted from Obsidian2Typst").
 import {
   CompileFormatEnum,
   TypstFontBuilderDriver,

@@ -1,4 +1,4 @@
-// Copied on 2026-11-11 from Obsidian2Typst, src/core/pdf/text.ts (MIT, same author;
+// Copied on 2026-11-11 from Obsidian2Typst, src/core/pdf/text.ts at `d343e44` (2026-11-07) (MIT, same author;
 // tested there). Test support only: reads the PDFs that Typst writes.
 // US-034 AC-7: the text runs of a PDF's pages with their positions, read
 // through the core reader (`reader.ts`). Pure: no Obsidian, Node, or I/O

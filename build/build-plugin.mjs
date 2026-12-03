@@ -4,6 +4,8 @@
 // The packages of both bundles (the plugin and the worker) are read from the
 // metafiles and their licences checked (SCAR-036). Adapted from
 // Obsidian2Typst's build-plugin.mjs (same author, MIT licence).
+// Source: Obsidian2Typst `af88af1` (2026-10-27), copied 2026-11-12; kept as a copy, fixes synced
+// by hand (docs/technical/dependencies.md, "Code adapted from Obsidian2Typst").
 import {build} from 'esbuild';
 import {readdirSync, readFileSync, statSync} from 'node:fs';
 import {builtinModules} from 'node:module';
