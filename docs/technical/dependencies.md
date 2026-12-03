@@ -33,3 +33,36 @@ SCAR-042: the first artefact, the spike build 0.1.0-m01.1, has `main.js`
 SHA-256 `68b2ba772948c43728ff82b710f37b886a8049ba8eb270bf269e541a49d77787`; the
 checksum is recorded again at each dependency change. Measurements of the Typst packages:
 `spike-typst.md`.
+
+## Code adapted from Obsidian2Typst
+
+Same author, MIT licence. Kept as copies (plugin review 2026-12-02, owner's
+decision D2 of 2026-12-03): a shared package would couple the two plugins'
+releases. A fix in one copy is checked against the other by hand. Source
+commit = the Obsidian2Typst version each copy matches best (fewest changed
+lines) among the commits before the copy date; lines = changed lines
+(`diff`, added plus removed) against that version and against
+Obsidian2Typst at `d942dcb` (2026-12-03), measured 2026-12-03.
+
+| File here | Obsidian2Typst file | Source commit | Copied | Lines vs source | Lines vs 2026-12-03 |
+|---|---|---|---|---|---|
+| `src/plugin/compiler/worker.ts` | `src/plugin/compiler/worker.ts` | `af88af1` (2026-10-27) | 2026-11-12 | 3 | 3 |
+| `src/plugin/compiler/start-worker.ts` | `src/plugin/compiler/start-worker.ts` | `af88af1` | 2026-11-12 | 12 | 12 |
+| `src/plugin/compiler/wasm-codec.ts` | `src/plugin/compiler/wasm-codec.ts` | `af88af1` | 2026-11-12 | 27 | 34 |
+| `src/plugin/compiler/worker-core.ts` | `src/plugin/compiler/worker-core.ts` | `af88af1` | 2026-11-12 | 132 (cut down) | 425 (drifted on purpose) |
+| `src/embedded.d.ts` | `src/embedded.d.ts` | `af88af1` | 2026-11-12 | 20 | 20 |
+| `src/plugin/disk-writer.ts` | `src/plugin/disk-writer.ts` | `af88af1` | 2026-11-11 | 40 | 49 |
+| `build/embed.mjs` | `build/embed.mjs` | `af88af1` | 2026-11-12 | 10 | 10 |
+| `build/build-plugin.mjs` | `build/build-plugin.mjs` | `af88af1` | 2026-11-12 | 83 | 97 |
+| `tests/support/pdf/inflate.ts` | `src/core/pdf/inflate.ts` | `2166575` (2026-11-07) | 2026-11-11 | 2 (header) | 2 |
+| `tests/support/pdf/reader.ts` | `src/core/pdf/reader.ts` | `8042777` (2026-11-09) | 2026-11-11 | 2 (header) | 2 |
+| `tests/support/pdf/text.ts` | `src/core/pdf/text.ts` | `d343e44` (2026-11-07) | 2026-11-11 | 2 (header) | 4 |
+
+Line counts are before the provenance lines of 2026-12-03 were added.
+
+The release-readiness check (`build/release-checks.mjs`, adapted from
+Obsidian2Typst `d92e726` on 2026-11-12, 22 lines apart) was replaced on
+2026-12-03 by the shared copy `build/shared/release-checks.mjs` of scars'
+`tools/release-checks.mjs` (#62): one master, byte-identical copies in both
+plugins, compared by hash in the maintainer's environment check.
+

@@ -254,6 +254,7 @@ describe('US-008 AC-10: checkRelease', () => {
       notes?: string | null;
       list?: string;
       version?: string;
+      noMinAppVersion?: boolean;
     } = {},
   ) {
     const v = over.version ?? '0.1.0';
@@ -265,11 +266,15 @@ describe('US-008 AC-10: checkRelease', () => {
     );
     writeFileSync(
       join(root, 'manifest.json'),
-      JSON.stringify({id: 'game-card-creator', version: over.manifest ?? v}),
+      JSON.stringify({
+        id: 'game-card-creator',
+        version: over.manifest ?? v,
+        ...(over.noMinAppVersion ? {} : {minAppVersion: '1.5.0'}),
+      }),
     );
     writeFileSync(
       join(root, 'versions.json'),
-      JSON.stringify(over.versions ?? {[v]: '1.5.0'}),
+      JSON.stringify(over.versions ?? {[v.replace(/-.*$/, '')]: '1.5.0'}),
     );
     const base0 = v.replace(/-.*$/, '');
     if (over.notes !== null)
@@ -317,6 +322,19 @@ describe('US-008 AC-10: checkRelease', () => {
     const root = repo({version: '0.1.0-m01.1'});
     expect(c(root).join(' ')).toMatch(/release version|x\.y\.z/i);
     expect(c(root, {testBuild: true})).toEqual([]);
+  });
+  // WP-4 PR-30 (2026-12-03): the shared rules of scars/tools/release-checks.mjs
+  it('a test build that is not x.y.z-mN.N is refused, also with testBuild', async () => {
+    const c = await check();
+    expect(
+      c(repo({version: '0.1.0-goto.1'}), {testBuild: true}).join(' '),
+    ).toMatch(/0\.1\.0-goto\.1 is not a release/);
+  });
+  it('a manifest without minAppVersion is named', async () => {
+    const c = await check();
+    expect(c(repo({noMinAppVersion: true})).join(' ')).toMatch(
+      /manifest\.json has no minAppVersion/,
+    );
   });
 });
 
