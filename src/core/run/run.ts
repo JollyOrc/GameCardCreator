@@ -4,6 +4,7 @@
 // the one place that turns notes into cards (SCAR-017): it calls the readers of
 // US-002, US-003 and US-004, the statblock contract, the sheet and the fit
 // warnings.
+import {errorMessage} from '../error';
 import {cardSheetTypst} from '../card/sheet';
 import {cardCode, schemeCode} from '../card/warning';
 import {readCreature, type CreatureCard} from '../creature/read';
@@ -28,10 +29,15 @@ import {readSpell} from '../spell/read';
 import {kindOf} from './kinds';
 import {checkCardSettings, type CardsSettings} from './settings';
 
-/** US-004 AC-12: what one compile takes besides its source. */
+/**
+ * US-004 AC-12: what one compile takes besides its source: files at their paths
+ * next to the source and font files added to the plugin's own. The worker keeps
+ * neither for the next compile. Defined here only (#61); the plugin's compile
+ * service takes the same.
+ */
 export interface CompileExtra {
-  files: {path: string; bytes: Uint8Array}[];
-  fonts: Uint8Array[];
+  files?: readonly {path: string; bytes: Uint8Array}[];
+  fonts?: readonly Uint8Array[];
 }
 
 /** US-005 AC-4: what a run needs from the outside. */
@@ -96,7 +102,7 @@ async function withStatblock(
   try {
     raw = await api.statblockTypst(card.properties, {heading: card.name});
   } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
+    const reason = errorMessage(error);
     warnings.push(refusedWarning(card.path, reason));
     return;
   }
@@ -136,7 +142,7 @@ async function readSchemeNote(
   try {
     text = await deps.read(path);
   } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
+    const reason = errorMessage(error);
     warnings.push({code: schemeCode('NOTE_UNREADABLE'), path, detail: reason});
     return {rows: [], credit: DEFAULT_ICON_CREDIT};
   }
@@ -167,7 +173,7 @@ async function glyphStep(
     const coverage = createCoverage(await deps.coverage(fonts));
     return glyphWarnings(cards, coverage.has, settings.creature);
   } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
+    const reason = errorMessage(error);
     return [{code: 'GLYPH_CHECK_UNAVAILABLE', path: '', detail: reason}];
   }
 }
@@ -213,7 +219,7 @@ export async function runCards(
     try {
       text = await deps.read(path);
     } catch (error) {
-      const reason = error instanceof Error ? error.message : String(error);
+      const reason = errorMessage(error);
       warnings.push({code: 'NOTE_UNREADABLE', path, detail: reason});
       continue;
     }

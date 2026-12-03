@@ -2,6 +2,7 @@
 // checked by the checks that already exist (the screen adds no rule of its own), and saved
 // by loading the file, changing the one key and writing it back. Commits, rule changes and
 // resets of one store run one after the other, so two at once lose nothing.
+import {errorMessage} from '../../core/error';
 import {checkOutputFolder} from '../../core/run/output';
 import {checkCardsSettings} from '../../core/run/settings';
 import {readSettingsFile} from '../settings-file';
@@ -36,9 +37,6 @@ export function serial<T>(
   return run;
 }
 
-const reason = (error: unknown): string =>
-  error instanceof Error ? error.message : String(error);
-
 /** True for a plain object (not null, not a list). */
 export const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -54,7 +52,7 @@ export async function loadFile(
     const raw = await store.read();
     return isObject(raw) ? {...raw} : {};
   } catch (error) {
-    return `Could not read the settings: ${reason(error)}`;
+    return `Could not read the settings: ${errorMessage(error)}`;
   }
 }
 
@@ -88,7 +86,7 @@ export async function save(
   } catch (error) {
     return {
       ok: false,
-      message: `Could not save the settings: ${reason(error)}`,
+      message: `Could not save the settings: ${errorMessage(error)}`,
     };
   }
 }

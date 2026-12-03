@@ -16,7 +16,7 @@ import {
 } from '../../src/core/sheet/layout';
 import {FIT_LABEL, fitWarnings} from '../../src/core/skill/fit';
 import {readSkill, type Block, type SkillCard} from '../../src/core/skill/read';
-import {skillSheetTypst} from '../../src/core/skill/sheet';
+import {skillSheetTypst} from '../support/skill-sheet';
 import {DEFAULT_SKILL, type SkillSettings} from '../../src/core/skill/settings';
 import {runBox, runsIn, textOf, runText} from '../support/card-pdf';
 import {openPdf} from '../support/pdf/reader';

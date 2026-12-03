@@ -2,6 +2,7 @@
 // the runner the commands call. Every decision lives here, with injected
 // dependencies; `main.ts` (US-008) only builds the dependencies. Settings, the
 // output folder and what exists in it are read when a run starts, never earlier.
+import {errorMessage} from '../core/error';
 import {planDeck} from '../core/run/deck';
 import {outputNames, runName} from '../core/run/names';
 import {checkOutputFolder} from '../core/run/output';
@@ -187,7 +188,7 @@ export function createCardsRunner(deps: RunnerDeps): CardsRunner {
         RUN.done(result.cards, result.pages, warnings.length, folder),
       );
     } catch (error) {
-      const reason = error instanceof Error ? error.message : String(error);
+      const reason = errorMessage(error);
       deps.notice(RUN.failed(reason));
     } finally {
       running = false;

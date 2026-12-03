@@ -3,6 +3,7 @@
 // in; before its first write it copies `data.json` to `data-before-settings-screen.json` in
 // the plugin's own folder (D14). Nothing here knows Obsidian: `main.ts` hands over its
 // functions and the vault's adapter.
+import {errorMessage} from '../../core/error';
 import type {SettingsStore} from './commit';
 
 /** The part of Obsidian's `DataAdapter` the backup uses (paths are the vault's own). */
@@ -44,8 +45,7 @@ export function createSettingsStore(deps: StoreDeps): SettingsStore {
           try {
             await deps.adapter.copy(data, backup);
           } catch (error) {
-            const reason =
-              error instanceof Error ? error.message : String(error);
+            const reason = errorMessage(error);
             throw new Error(`Could not back up data.json: ${reason}`, {
               cause: error,
             });

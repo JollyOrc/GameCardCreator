@@ -3,7 +3,7 @@
 import {writeFileSync} from 'node:fs';
 import {DEFAULT_SHEET} from '../../src/core/sheet/layout';
 import {readSkill} from '../../src/core/skill/read';
-import {skillSheetTypst} from '../../src/core/skill/sheet';
+import {skillSheetTypst} from './skill-sheet';
 import {DEFAULT_SKILL} from '../../src/core/skill/settings';
 import {EXAMPLE_NOTE, inventedParagraphs} from './skill-fixtures';
 import {compilePdf} from './typst-node';

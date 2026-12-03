@@ -3,6 +3,9 @@
 // idea from Obsidian2Typst's compiler service (same author, MIT licence), cut
 // down to one request at a time and no throw.
 
+import {errorMessage} from '../../core/error';
+import type {CompileExtra} from '../../core/run/run';
+
 /** The part of a Web Worker the service uses. */
 export interface WorkerLike {
   postMessage(message: unknown, transfer?: Transferable[]): void;
@@ -21,15 +24,7 @@ export interface CompilerDeps {
   fontTexts(): string[];
 }
 
-/**
- * US-004 AC-12: what one compile takes besides its source: files at their paths
- * next to the source and font files added to the plugin's own. The worker keeps
- * neither for the next compile.
- */
-export interface CompileExtra {
-  files?: readonly {path: string; bytes: Uint8Array}[];
-  fonts?: readonly Uint8Array[];
-}
+export type {CompileExtra};
 
 /** The outcome of one compile; `message` is set exactly when `pdf` is null. */
 export interface CompileResult {
@@ -198,9 +193,7 @@ export function createCompiler(deps: CompilerDeps): Compiler {
       }
       return failed(firstLine(answer.message ?? 'The compile failed'));
     } catch (error) {
-      return failed(
-        firstLine(error instanceof Error ? error.message : String(error)),
-      );
+      return failed(firstLine(errorMessage(error)));
     }
   };
 
@@ -242,9 +235,7 @@ export function createCompiler(deps: CompilerDeps): Compiler {
     } catch (error) {
       return {
         ok: false,
-        message: firstLine(
-          error instanceof Error ? error.message : String(error),
-        ),
+        message: firstLine(errorMessage(error)),
       };
     }
   };

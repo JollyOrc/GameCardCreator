@@ -6,6 +6,7 @@
 // `suggestFolders`, `debugInfo`). The one place that imports Obsidian besides `main.ts`.
 // Every draw reads the file now, every handler reads when it runs. Measured by the manual
 // checks (M04, and US-013's).
+import {errorMessage} from '../../core/error';
 import {
   AbstractInputSuggest,
   Modal,
@@ -559,7 +560,7 @@ export class GameCardCreatorSettingTab extends PluginSettingTab {
     try {
       await resetSection({store: this.deps.store}, section);
     } catch (error) {
-      new Notice(error instanceof Error ? error.message : String(error));
+      new Notice(errorMessage(error));
     }
     await this.draw();
   }

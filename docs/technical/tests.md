@@ -761,3 +761,13 @@ focus listener of Cancel) got the back-to-Cancel test.
 - The newer prelude in the other copies: `us-012-answers.json` re-recorded (data equal, prelude
   newer); the golden sources `no-scheme-sources.json` (1) and `creature-sources.json` (3) had the
   prelude swapped and nothing else. The PDF tests pass with the newer prelude.
+
+## One definition each: error message, CompileExtra, the skill sheet entry (2026-12-03; #61)
+
+`tests/tooling/one-definition.test.ts`, 5 tests: `errorMessage` (an `Error`
+gives its message; a string, a number and `undefined` as text); no file of
+`src` but `core/error.ts` and `plugin/compiler/worker-core.ts` (adapted from
+Obsidian2Typst, kept close to it) turns a caught error into its message;
+`CompileExtra` is defined once, in `core/run/run.ts`; `skillSheetTypst` lives
+in `tests/support/skill-sheet.ts`, not in `src`. Red before the change (the
+helper did not exist). Gate: unit 1309 (1304 before, +5), integration 189.

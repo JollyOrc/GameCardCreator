@@ -4,7 +4,7 @@
 import {describe, expect, it} from 'vitest';
 import {cardSheetTypst} from '../../src/core/card/sheet';
 import {DEFAULT_SHEET} from '../../src/core/sheet/layout';
-import {skillSheetTypst} from '../../src/core/skill/sheet';
+import {skillSheetTypst} from '../support/skill-sheet';
 import type {SkillCard} from '../../src/core/skill/read';
 import {DEFAULT_SIZES, DEFAULT_SKILL} from '../../src/core/skill/settings';
 
