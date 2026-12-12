@@ -1,5 +1,10 @@
 # Game Card Creator
 
+> [!WARNING]
+> **Abandoned (2026-12-12).** This plugin is no longer developed. It has been merged, together with
+> its sibling plugins, into **[RPG Publisher](https://github.com/JollyOrc/rpg-publisher)**: please use
+> that plugin and report issues there. This repository stays online for reference only.
+
 An [Obsidian](https://obsidian.md) plugin (desktop only) that turns notes into print-ready game
 cards and writes them as an A4 PDF: cards of 62 mm x 88 mm, as many per page as fit, with cut
 marks. The PDF is made by [Typst](https://typst.app), which is inside the plugin: nothing to
